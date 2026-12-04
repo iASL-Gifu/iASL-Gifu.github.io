@@ -5,7 +5,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Member Profile | iASL</title>
-    <link rel="icon" href="/img/favicon.ico">
+    <link rel="icon" href="/img/site_assets/favicon.ico">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
     <link rel="stylesheet" href="/style.css">
     <link rel="stylesheet" href="/component/style/profile.css">
@@ -188,32 +188,32 @@
                     const targetMember = members.find(m => m.id === memberId);
                     if (!targetMember) throw new Error('指定されたメンバーが見つかりません。');
 
-                        const markdownPath = (targetMember.mdPath || '').trim();
-                        if (!markdownPath || !isSafeProfileMdPath(markdownPath)) {
-                            window.location.href = "/component/members_list.html";
-                            return;
-                        }
-                        const mdResponse = await fetch(markdownPath);
-                        if (!mdResponse.ok) throw new Error('プロフィールファイルの取得に失敗しました。');
-
-                        const markdownText = await mdResponse.text();
-                        const profileContent = document.getElementById('profile-content');
-                        renderSafeMarkdown(profileContent, markdownText);
-
-                        const nameHeading = profileContent.querySelector('h1');
-                        if (nameHeading) {
-                            nameHeading.setAttribute('translate', 'no');
-                        }
-
-                    } catch (error) {
-                        handleError(error.message);
+                    const markdownPath = (targetMember.mdPath || '').trim();
+                    if (!markdownPath || !isSafeProfileMdPath(markdownPath)) {
+                        window.location.href = "/component/members_list.html";
+                        return;
                     }
-                } else {
-                    handleError('メンバーが指定されていません。');
-                    window.location.href = "/component/members_list.html";
-                    return;
+                    const mdResponse = await fetch(markdownPath);
+                    if (!mdResponse.ok) throw new Error('プロフィールファイルの取得に失敗しました。');
+
+                    const markdownText = await mdResponse.text();
+                    const profileContent = document.getElementById('profile-content');
+                    renderSafeMarkdown(profileContent, markdownText);
+
+                    const nameHeading = profileContent.querySelector('h1');
+                    if (nameHeading) {
+                        nameHeading.setAttribute('translate', 'no');
+                    }
+
+                } catch (error) {
+                    handleError(error.message);
                 }
-            });
+            } else {
+                handleError('メンバーが指定されていません。');
+                window.location.href = "/component/members_list.html";
+                return;
+            }
+        });
 
         function handleError(message) {
             console.error('Error:', message);

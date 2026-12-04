@@ -180,7 +180,7 @@ function createMemberCard(member) {
     imageLink.className = 'profile-link';
 
     const profileImg = document.createElement('img');
-    profileImg.src = isSafeImagePath(member.imageUrl) ? member.imageUrl.trim() : '/img/logo_clear.png';
+    profileImg.src = isSafeImagePath(member.imageUrl) ? member.imageUrl.trim() : '/img/site_assets/logo_clear.png';
     profileImg.alt = member.name || '';
     profileImg.className = 'profile-pic';
     profileImg.loading = 'lazy';

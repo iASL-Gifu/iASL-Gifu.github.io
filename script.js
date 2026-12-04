@@ -556,24 +556,24 @@ function renderNews(newsData) {
     const listEl = document.createElement('div');
     listEl.className = 'news-list';
 
-        newsData.forEach((news) => {
-            const articleEl = document.createElement('article');
-            articleEl.className = 'news-item';
+    newsData.forEach((news) => {
+        const articleEl = document.createElement('article');
+        articleEl.className = 'news-item';
 
-            const dateEl = document.createElement('div');
-            dateEl.className = 'news-date';
-            dateEl.textContent = news.date || '';
+        const dateEl = document.createElement('div');
+        dateEl.className = 'news-date';
+        dateEl.textContent = news.date || '';
 
-            const bodyEl = document.createElement('div');
-            bodyEl.className = 'news-body';
+        const bodyEl = document.createElement('div');
+        bodyEl.className = 'news-body';
 
-            const copyEl = document.createElement('p');
-            copyEl.className = 'news-copy';
-            const contentText = (currentLanguage === 'en' && news.content_en && news.content_en.trim())
-                ? news.content_en.trim()
+        const copyEl = document.createElement('p');
+        copyEl.className = 'news-copy';
+        const contentText = (currentLanguage === 'en' && news.content_en && news.content_en.trim())
+            ? news.content_en.trim()
             : (news.content || '');
-    copyEl.textContent = contentText;
-    bodyEl.appendChild(copyEl);
+        copyEl.textContent = contentText;
+        bodyEl.appendChild(copyEl);
 
         if (news.attachment && isSafeRelativePath(news.attachment)) {
             const attachment = news.attachment.trim();
@@ -782,10 +782,10 @@ function initBackgroundAnimation() {
     }
 
     const iconImages = [
-        '/img/logo_clear.png',
-        '/img/pix2.png',
-        '/img/calypso_b.png',
-        '/img/robot_b.png',
+        '/img/site_assets/logo_clear.png',
+        '/img/site_assets/pix2.png',
+        '/img/site_assets/calypso_b.png',
+        '/img/site_assets/robot_b.png',
     ];
 
     const createIcon = () => {
@@ -800,10 +800,10 @@ function initBackgroundAnimation() {
         icon.classList.add('floating-icon');
         icon.src = iconImages[Math.floor(Math.random() * iconImages.length)];
         icon.alt = '';
-        icon.style.width = `${ size } px`;
-        icon.style.left = `${ Math.random() * 100 } vw`;
-        icon.style.animationDuration = `${ duration } s`;
-        icon.style.animationDelay = `${ Math.random() * 1.5 } s`;
+        icon.style.width = `${size} px`;
+        icon.style.left = `${Math.random() * 100} vw`;
+        icon.style.animationDuration = `${duration} s`;
+        icon.style.animationDelay = `${Math.random() * 1.5} s`;
 
         backgroundAnimation.appendChild(icon);
 
