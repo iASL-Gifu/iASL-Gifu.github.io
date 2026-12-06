@@ -8,4 +8,4 @@ iASLからはB4の内山・大野・本多が回答しました。
 
 ぜひご覧ください！
 
-記事はこちら  https://bestcarweb.jp/feature/column/1686089
+記事はこちら  <a href="https://bestcarweb.jp/feature/column/1686089" target="_blank">https://bestcarweb.jp/feature/column/1686089</a>
